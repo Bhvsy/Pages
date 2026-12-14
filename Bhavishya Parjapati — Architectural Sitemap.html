@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavishya Parjapati — Architectural Sitemap</title>
+  <meta name="description" content="Architectural downward tree sitemap of all 21 public repositories and live web applications by Bhavishya Parjapati." />
+  <meta name="theme-color" content="#050506" id="meta-theme-color" />
+
+  <!-- Inline SVG Data-URI Favicon: Geometric BP Architectural Monogram -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050506'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='2'/%3E%3Cpath d='M16 46V18h11.5c4.8 0 7.5 2.4 7.5 6.4 0 2.9-1.5 4.9-4.1 5.8 3.2.8 5 3.1 5 6.4 0 5.6-3.7 9.4-9.8 9.4H16zm5.2-16.5h5.4c2.1 0 3.3-1.1 3.3-2.9 0-1.9-1.2-3-3.3-3h-5.4v5.9zm0 11.4h6.1c2.4 0 3.7-1.2 3.7-3.3 0-2.1-1.3-3.2-3.7-3.2h-6.1v6.5zM39 46V18h10.2c5.4 0 8.8 3.1 8.8 8.2s-3.4 8.3-8.8 8.3h-5V46H39zm5.2-16.7h4.5c2.5 0 4-1.3 4-3.1 0-1.9-1.5-3.1-4-3.1h-4.5v6.2z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Luxury Editorial Typography: Syne, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — MONOCHROME NOIR & EDITORIAL ALABASTER (ZERO NEON)
+       ========================================================================== */
+    :root,
+    [data-theme="noir"] {
+      --bg-canvas: #050506;
+      --bg-grid-line: rgba(255, 255, 255, 0.032);
+      --caustic-a: rgba(255, 255, 255, 0.075);
+      --caustic-b: rgba(210, 214, 224, 0.055);
+      --caustic-c: rgba(255, 255, 255, 0.045);
+
+      --text-hero-from: #ffffff;
+      --text-hero-mid: #e8e9ed;
+      --text-hero-to: #8b8d96;
+      --text-primary: #f5f5f7;
+      --text-secondary: #9899a2;
+      --text-muted: #5e606a;
+
+      /* Apple Liquid Glass Optics — Noir */
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.028) 52%, rgba(255, 255, 255, 0.055) 100%);
+      --glass-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.145) 0%, rgba(255, 255, 255, 0.055) 55%, rgba(255, 255, 255, 0.095) 100%);
+      --glass-preview-bg: linear-gradient(160deg, rgba(22, 22, 26, 0.82) 0%, rgba(12, 12, 15, 0.88) 100%);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-hover: rgba(255, 255, 255, 0.36);
+      --glass-rim-top: rgba(255, 255, 255, 0.34);
+      --glass-rim-bottom: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.36);
+      --glass-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      --glass-sheen: rgba(255, 255, 255, 0.16);
+
+      /* SVG Tree Wires */
+      --wire-idle: rgba(255, 255, 255, 0.14);
+      --wire-active: #ffffff;
+      --wire-pulse: #ffffff;
+      --pin-idle: rgba(255, 255, 255, 0.38);
+      --pin-active: #ffffff;
+      --icon-bg: rgba(255, 255, 255, 0.06);
+      --icon-bg-hover: rgba(255, 255, 255, 0.14);
+
+      /* Preview Chrome */
+      --chrome-dot: rgba(255, 255, 255, 0.24);
+      --skeleton-base: #0d0e11;
+      --skeleton-shine: rgba(255, 255, 255, 0.075);
+      --live-dot: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #f4f4f6;
+      --bg-grid-line: rgba(10, 10, 12, 0.045);
+      --caustic-a: rgba(255, 255, 255, 0.92);
+      --caustic-b: rgba(185, 188, 198, 0.38);
+      --caustic-c: rgba(255, 255, 255, 0.78);
+
+      --text-hero-from: #0a0a0c;
+      --text-hero-mid: #1a1b20;
+      --text-hero-to: #4e505a;
+      --text-primary: #0a0a0c;
+      --text-secondary: #4e515c;
+      --text-muted: #7c7f8a;
+
+      /* Apple Liquid Glass Optics — Alabaster Light */
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.44) 55%, rgba(255, 255, 255, 0.62) 100%);
+      --glass-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.68) 55%, rgba(255, 255, 255, 0.86) 100%);
+      --glass-preview-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 244, 247, 0.92) 100%);
+      --glass-border: rgba(10, 10, 12, 0.1);
+      --glass-border-hover: rgba(10, 10, 12, 0.34);
+      --glass-rim-top: rgba(255, 255, 255, 0.95);
+      --glass-rim-bottom: rgba(10, 10, 12, 0.06);
+      --glass-shadow: 0 10px 28px rgba(10, 10, 12, 0.075), 0 2px 6px rgba(10, 10, 12, 0.045);
+      --glass-shadow-hover: 0 18px 40px rgba(10, 10, 12, 0.13), 0 0 0 1px rgba(10, 10, 12, 0.12);
+      --glass-sheen: rgba(255, 255, 255, 0.75);
+
+      /* SVG Tree Wires */
+      --wire-idle: rgba(10, 10, 12, 0.16);
+      --wire-active: #0a0a0c;
+      --wire-pulse: #0a0a0c;
+      --pin-idle: rgba(10, 10, 12, 0.34);
+      --pin-active: #0a0a0c;
+      --icon-bg: rgba(10, 10, 12, 0.045);
+      --icon-bg-hover: rgba(10, 10, 12, 0.09);
+
+      /* Preview Chrome */
+      --chrome-dot: rgba(10, 10, 12, 0.22);
+      --skeleton-base: #e9eaee;
+      --skeleton-shine: rgba(255, 255, 255, 0.75);
+      --live-dot: #0a0a0c;
+    }
+
+    :root {
+      --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth);
+    }
+
+    body {
+      position: relative;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-smooth);
+    }
+
+    ::selection {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* ==========================================================================
+       2. AMBIENT MONOCHROME CAUSTIC LIGHT FIELD & ARCHITECTURAL HAIRLINE GRID
+       ========================================================================== */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural hairline grid */
+    .architectural-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, rgba(0, 0, 0, 0.85) 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, rgba(0, 0, 0, 0.85) 20%, transparent 100%);
+    }
+
+    /* Drifting monochrome caustic light blobs for true Liquid Glass refraction */
+    .caustic-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      will-change: transform;
+    }
+
+    .caustic-1 {
+      width: 56vw;
+      height: 44vh;
+      top: -12vh;
+      left: 18vw;
+      background: var(--caustic-a);
+      animation: driftA 24s ease-in-out infinite alternate;
+    }
+
+    .caustic-2 {
+      width: 44vw;
+      height: 46vh;
+      bottom: -8vh;
+      left: -6vw;
+      background: var(--caustic-b);
+      animation: driftB 29s ease-in-out infinite alternate;
+    }
+
+    .caustic-3 {
+      width: 42vw;
+      height: 42vh;
+      top: 30vh;
+      right: -8vw;
+      background: var(--caustic-c);
+      animation: driftC 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+      100% { transform: translate3d(6%, 5%, 0) scale(1.08); }
+    }
+    @keyframes driftB {
+      0% { transform: translate3d(0%, 0%, 0) scale(1); }
+      100% { transform: translate3d(8%, -7%, 0) scale(1.1); }
+    }
+    @keyframes driftC {
+      0% { transform: translate3d(0%, 0%, 0) scale(1.04); }
+      100% { transform: translate3d(-7%, 6%, 0) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       3. MAIN VIEWPORT & MONUMENTAL SYNE WORDMARK
+       ========================================================================== */
+    .viewport-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: clamp(32px, 5vh, 64px) clamp(18px, 3vw, 48px) clamp(24px, 3vh, 38px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: clamp(18px, 2.8vh, 30px);
+      user-select: none;
+    }
+
+    .monumental-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 6.15vw, 6.25rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 0.28em;
+      row-gap: 0.08em;
+      background: linear-gradient(180deg, var(--text-hero-from) 0%, var(--text-hero-mid) 54%, var(--text-hero-to) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: heroReveal 0.85s var(--ease-spring) 0.06s forwards;
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. ARCHITECTURAL TREE STAGE & LIQUID GLASS BP ROOT EMBLEM
+       ========================================================================== */
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      padding-top: 4px;
+      padding-bottom: 18px;
+    }
+
+    #tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    .svg-wire {
+      fill: none;
+      stroke: var(--wire-idle);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.28s ease, stroke-opacity 0.28s ease, stroke-width 0.28s ease;
+    }
+
+    .svg-wire.is-dimmed {
+      stroke-opacity: 0.22;
+    }
+
+    .svg-wire.is-active {
+      stroke: var(--wire-active);
+      stroke-width: 1.85;
+      stroke-opacity: 1;
+    }
+
+    /* Animated luminous signal pulse along active wire */
+    .svg-signal {
+      fill: none;
+      stroke: var(--wire-pulse);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      pointer-events: none;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 4px var(--wire-pulse));
+    }
+
+    /* Central Liquid Glass BP Monogram Root Node */
+    .root-nexus-wrap {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      margin-bottom: clamp(54px, 8vh, 88px);
+    }
+
+    .root-emblem {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow);
+      color: var(--text-primary);
+      opacity: 0;
+      transform: scale(0.84);
+      animation: rootSettle 0.75s var(--ease-spring) 0.2s forwards;
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tree-stage.has-focus .root-emblem {
+      border-color: var(--glass-border-hover);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow-hover);
+      transform: scale(1.05);
+    }
+
+    .root-emblem svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    @keyframes rootSettle {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       5. 6-BRANCH GRID & EDITORIAL CATEGORY HEADERS
+       ========================================================================== */
+    .branches-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(14px, 1.6vw, 24px);
+      align-items: start;
+    }
+
+    .branch-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Focus dimming of non-active branches */
+    .tree-stage.has-focus .branch-col:not(.is-focused) {
+      opacity: 0.32;
+    }
+
+    .category-header {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 13px 4px 14px 0;
+      margin-bottom: 10px;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Top & bottom architectural junction pins */
+    .cat-pin {
+      position: absolute;
+      left: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pin-idle);
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cat-top-pin {
+      top: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .cat-bottom-pin {
+      bottom: 0;
+      transform: translate(-50%, 50%);
+    }
+
+    .branch-col.is-focused .cat-pin {
+      background: var(--pin-active);
+      box-shadow: 0 0 0 3px var(--icon-bg-hover);
+    }
+
+    .branch-col.is-focused .cat-top-pin {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    .cat-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-left: 1px;
+    }
+
+    .cat-index {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease;
+    }
+
+    .cat-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: color 0.25s ease;
+    }
+
+    .cat-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .branch-col.is-focused .cat-index,
+    .branch-col.is-focused .cat-icon,
+    .branch-col.is-focused .cat-title {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       6. TRUE LIQUID GLASS WEBSITE PILL NODES (ALL 21 DIRECT LINKS)
+       ========================================================================== */
+    .nodes-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 26px; /* Spine + rounded elbow clearance */
+      padding-top: 6px;
+    }
+
+    .node-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .node-pill {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      padding: 8px 12px 8px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(8px);
+      outline: none;
+      transition:
+        transform 0.3s var(--ease-spring),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.3s ease,
+        opacity 0.28s ease;
+    }
+
+    /* Interactive cursor-tracking specular refraction sheen */
+    .node-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(120px circle at var(--mx) var(--my), var(--glass-sheen), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .node-pill:hover::before,
+    .node-pill:focus-visible::before,
+    .node-pill.is-highlighted::before {
+      opacity: 1;
+    }
+
+    .node-pill.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .node-left {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    /* Bespoke SVG Logo Emblem Container */
+    .node-logo-wrap {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--icon-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .node-logo-wrap svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .node-name {
+      font-family: var(--font-ui);
+      font-size: 0.83rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.88;
+      transition: opacity 0.22s ease;
+    }
+
+    .node-arrow {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translate(-4px, 3px);
+      transition: opacity 0.24s ease, transform 0.28s var(--ease-spring);
+      flex-shrink: 0;
+    }
+
+    /* Active / Hover / Focus State */
+    .node-pill:hover,
+    .node-pill:focus-visible,
+    .node-pill.is-highlighted {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateX(4px);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow-hover);
+    }
+
+    .node-pill:hover .node-logo-wrap,
+    .node-pill:focus-visible .node-logo-wrap,
+    .node-pill.is-highlighted .node-logo-wrap {
+      background: var(--icon-bg-hover);
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
+    }
+
+    .node-pill:hover .node-name,
+    .node-pill:focus-visible .node-name,
+    .node-pill.is-highlighted .node-name {
+      opacity: 1;
+    }
+
+    .node-pill:hover .node-arrow,
+    .node-pill:focus-visible .node-arrow,
+    .node-pill.is-highlighted .node-arrow {
+      opacity: 0.92;
+      transform: translate(0, 0);
+    }
+
+    /* Dim sibling nodes slightly when a specific node in the branch is hovered */
+    .branch-col.has-active-node .node-pill:not(.is-highlighted) {
+      opacity: 0.48;
+    }
+
+    /* Mobile-only discreet Liquid Glass Preview Eye Button */
+    .mobile-preview-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0.5px var(--glass-rim-top), var(--glass-shadow);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-preview-btn:active {
+      transform: scale(0.94);
+      color: var(--text-primary);
+      border-color: var(--glass-border-hover);
+    }
+
+    .mobile-preview-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       7. FLOATING LIQUID GLASS LIVE WEBSITE PREVIEW WINDOW (DESKTOP)
+       ========================================================================== */
+    .preview-popover {
+      --mx: 50%;
+      --my: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 384px;
+      z-index: 60;
+      border-radius: 20px;
+      background: var(--glass-preview-bg);
+      backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+      -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        0 28px 64px rgba(0, 0, 0, 0.48),
+        0 6px 18px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.96);
+      transition:
+        opacity 0.26s var(--ease-spring),
+        transform 0.34s var(--ease-spring);
+      will-change: transform, opacity;
+    }
+
+    .preview-popover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(240px circle at var(--mx) var(--my), var(--glass-sheen), transparent 72%);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .preview-popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .preview-chrome {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .preview-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .preview-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--chrome-dot);
+    }
+
+    .preview-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-url-pill svg {
+      width: 12px;
+      height: 12px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .preview-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .preview-live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--live-dot);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* 16:10 Live Viewport Container */
+    .preview-viewport-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--skeleton-base);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .preview-frames-host {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .preview-iframe-slot {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .preview-iframe-slot.is-visible {
+      opacity: 1;
+    }
+
+    /* Scaled 1280x800 real live website iframe */
+    .preview-iframe-slot iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      background: #0a0a0c;
+    }
+
+    /* Monochrome Liquid Shimmer Skeleton */
+    .preview-skeleton {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: var(--skeleton-base);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.32s ease;
+    }
+
+    .preview-skeleton.is-hidden {
+      opacity: 0;
+    }
+
+    .preview-skeleton::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 25%, var(--skeleton-shine) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: liquidShimmer 1.45s ease-in-out infinite;
+    }
+
+    @keyframes liquidShimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .skeleton-label {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Bulletproof Architectural Fallback Card (for GitHub.com / Non-Embeddable / Timeout) */
+    .preview-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 22px;
+      background: var(--bg-canvas);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .preview-fallback.is-visible {
+      opacity: 1;
+    }
+
+    .preview-fallback-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+    }
+
+    .preview-fallback-img.is-loaded {
+      opacity: 1;
+    }
+
+    .fallback-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .fallback-emblem svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .fallback-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .fallback-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      max-width: 260px;
+      line-height: 1.45;
+    }
+
+    .preview-footer {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .preview-caption {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-cta {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       8. MOBILE SLIDE-UP LIQUID GLASS PREVIEW SHEET
+       ========================================================================== */
+    .mobile-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .mobile-sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-sheet {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 75;
+      border-radius: 22px;
+      background: var(--glass-preview-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transform: translateY(115%);
+      transition: transform 0.36s var(--ease-spring);
+    }
+
+    .mobile-sheet.is-open {
+      transform: translateY(0);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .sheet-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sheet-title-group svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sheet-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--icon-bg);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sheet-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--skeleton-base);
+      overflow: hidden;
+    }
+
+    .sheet-viewport iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .sheet-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .sheet-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       9. MAIN WEBSITE REDIRECT ANCHOR & SUBTLE BOTTOM FRAME
+       ========================================================================== */
+    .main-site-anchor {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 8px clamp(18px, 3vw, 48px) 6px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .main-site-btn {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px 11px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow);
+      overflow: hidden;
+      outline: none;
+      transition:
+        transform 0.32s var(--ease-spring),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .main-site-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(150px circle at var(--mx) var(--my), var(--glass-sheen), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .main-site-btn:hover::before,
+    .main-site-btn:focus-visible::before {
+      opacity: 1;
+    }
+
+    .main-site-btn:hover,
+    .main-site-btn:focus-visible {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0.5px var(--glass-rim-top),
+        inset 0 -1px 0 var(--glass-rim-bottom),
+        var(--glass-shadow-hover);
+    }
+
+    .main-site-icon {
+      position: relative;
+      z-index: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--icon-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .main-site-btn:hover .main-site-icon,
+    .main-site-btn:focus-visible .main-site-icon {
+      background: var(--icon-bg-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .main-site-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .main-site-text {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .main-site-label {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .main-site-domain {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--icon-bg);
+      border: 1px solid var(--glass-border);
+      letter-spacing: 0.02em;
+    }
+
+    .main-site-arrow {
+      position: relative;
+      z-index: 1;
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      transition: transform 0.3s var(--ease-spring), color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .main-site-btn:hover .main-site-arrow,
+    .main-site-btn:focus-visible .main-site-arrow {
+      color: var(--text-primary);
+      transform: translate(2px, -2px);
+    }
+
+    .bottom-frame {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 14px clamp(18px, 3vw, 48px) 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .frame-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .frame-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .status-readout {
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.22s ease;
+    }
+
+    .status-readout.is-active {
+      color: var(--text-primary);
+    }
+
+    /* Discreet Monochrome NOIR / LIGHT Liquid Glass Toggle Pill */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0.5px var(--glass-rim-top);
+      cursor: pointer;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .theme-opt {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="noir"] .theme-opt[data-mode="noir"],
+    [data-theme="light"] .theme-opt[data-mode="light"] {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE ENGINEERING (TABLET 3x2 & MOBILE VERTICAL TRUNK)
+       ========================================================================== */
+    @media (max-width: 1199px) and (min-width: 720px) {
+      .monumental-title {
+        font-size: clamp(2.4rem, 6.2vw, 4.5rem);
+      }
+      .root-nexus-wrap {
+        margin-bottom: 52px;
+      }
+      .branches-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 44px;
+      }
+    }
+
+    @media (max-width: 719px) {
+      .viewport-shell {
+        padding: 26px 16px 20px;
+        justify-content: flex-start;
+      }
+
+      .hero-header {
+        text-align: left;
+        margin-bottom: 16px;
+        padding-left: 2px;
+      }
+
+      .monumental-title {
+        font-size: clamp(2.05rem, 10.2vw, 3.2rem);
+        justify-content: flex-start;
+        letter-spacing: -0.025em;
+      }
+
+      .root-nexus-wrap {
+        justify-content: flex-start;
+        padding-left: 2px;
+        margin-bottom: 24px;
+      }
+
+      .root-emblem {
+        width: 44px;
+        height: 44px;
+      }
+
+      .branches-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-left: 34px; /* Room for left-aligned master vertical trunk */
+      }
+
+      .category-header {
+        padding: 4px 0 10px 6px;
+        margin-bottom: 6px;
+      }
+
+      .cat-top-pin {
+        top: 50%;
+        left: -2px;
+      }
+
+      .cat-bottom-pin {
+        bottom: -2px;
+        left: 11px;
+      }
+
+      .nodes-list {
+        padding-left: 24px;
+        gap: 10px;
+      }
+
+      .node-pill {
+        padding: 9px 13px 9px 9px;
+      }
+
+      .node-name {
+        font-size: 0.88rem;
+      }
+
+      .node-arrow {
+        opacity: 0.55;
+        transform: translate(0, 0);
+      }
+
+      .mobile-preview-btn {
+        display: inline-flex;
+      }
+
+      .preview-popover {
+        display: none !important;
+      }
+
+      .bottom-frame {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px 24px;
+      }
+
+      .frame-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .monumental-title, .root-emblem, .node-pill {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Monochrome Caustic Light Field & Hairline Grid -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="caustic-blob caustic-1"></div>
+    <div class="caustic-blob caustic-2"></div>
+    <div class="caustic-blob caustic-3"></div>
+    <div class="architectural-grid"></div>
+  </div>
+
+  <!-- Main Architectural Sitemap Canvas -->
+  <main class="viewport-shell">
+    <header class="hero-header">
+      <h1 class="monumental-title" aria-label="Bhavishya Parjapati">
+        <span>BHAVISHYA</span>
+        <span>PARJAPATI</span>
+      </h1>
+    </header>
+
+    <section class="tree-stage" id="tree-stage" aria-label="Repository Sitemap Tree">
+      <!-- Dynamic Precision SVG Bezier Overlay -->
+      <svg id="tree-svg" aria-hidden="true">
+        <g id="svg-wires-layer"></g>
+        <g id="svg-signal-layer"></g>
+      </svg>
+
+      <!-- Central Liquid Glass BP Monogram Root Node -->
+      <div class="root-nexus-wrap">
+        <div class="root-emblem" id="root-nexus" title="Bhavishya Parjapati">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M5 24V8h6.2c2.5 0 4 1.3 4 3.4 0 1.6-.9 2.7-2.3 3.2 1.8.4 2.9 1.7 2.9 3.6 0 3.2-2.1 5.8-5.6 5.8H5z" />
+            <path d="M5 15h6.5" />
+            <path d="M19.5 24V8h5.3c2.8 0 4.7 1.7 4.7 4.4s-1.9 4.4-4.7 4.4h-5.3" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 6-Branch Downward Tree Grid -->
+      <div class="branches-grid" id="branches-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Liquid Glass Live Website Preview Window (Desktop) -->
+  <aside class="preview-popover" id="preview-popover" aria-hidden="true">
+    <div class="preview-chrome">
+      <div class="preview-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="preview-url-pill">
+        <span id="preview-chrome-icon"></span>
+        <span id="preview-chrome-url">bhvsy.github.io</span>
+      </div>
+      <div class="preview-live-badge">
+        <span class="preview-live-dot"></span>
+        <span>LIVE</span>
+      </div>
+    </div>
+
+    <a class="preview-viewport-link" id="preview-link" href="#" target="_blank" rel="noopener noreferrer">
+      <div class="preview-frames-host" id="preview-frames-host"></div>
+
+      <!-- Bulletproof Architectural Fallback / Screenshot Layer -->
+      <div class="preview-fallback" id="preview-fallback">
+        <img class="preview-fallback-img" id="preview-fallback-img" alt="" />
+        <div class="fallback-emblem" id="fallback-emblem"></div>
+        <div class="fallback-title" id="fallback-title"></div>
+        <div class="fallback-desc" id="fallback-desc"></div>
+      </div>
+
+      <!-- Monochrome Liquid Shimmer Skeleton -->
+      <div class="preview-skeleton" id="preview-skeleton">
+        <span class="skeleton-label">LOADING LIVE VIEW</span>
+      </div>
+    </a>
+
+    <div class="preview-footer">
+      <span class="preview-caption" id="preview-caption"></span>
+      <span class="preview-cta">Click to open ↗</span>
+    </div>
+  </aside>
+
+  <!-- Mobile Slide-Up Liquid Glass Preview Sheet -->
+  <div class="mobile-sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-header">
+      <div class="sheet-title-group">
+        <span id="sheet-icon"></span>
+        <span class="sheet-title" id="sheet-title"></span>
+      </div>
+      <button class="sheet-close-btn" id="sheet-close" type="button" aria-label="Close preview">✕</button>
+    </div>
+    <div class="sheet-viewport" id="sheet-viewport">
+      <div class="preview-skeleton" id="sheet-skeleton">
+        <span class="skeleton-label">LOADING LIVE VIEW</span>
+      </div>
+      <div class="preview-fallback" id="sheet-fallback">
+        <img class="preview-fallback-img" id="sheet-fallback-img" alt="" />
+        <div class="fallback-emblem" id="sheet-fallback-emblem"></div>
+        <div class="fallback-title" id="sheet-fallback-title"></div>
+        <div class="fallback-desc" id="sheet-fallback-desc"></div>
+      </div>
+      <div id="sheet-frame-host" style="position:absolute;inset:0;"></div>
+    </div>
+    <div class="sheet-footer">
+      <span class="sheet-desc" id="sheet-desc"></span>
+      <a class="sheet-open-btn" id="sheet-open-btn" href="#" target="_blank" rel="noopener noreferrer">Open Site ↗</a>
+    </div>
+  </div>
+
+  <!-- Centered Liquid Glass Main Website Redirect Anchor -->
+  <div class="main-site-anchor">
+    <a class="main-site-btn" id="main-site-btn" href="https://bhvsy.github.io/" target="_self" aria-label="Go to Main Website at bhvsy.github.io">
+      <span class="main-site-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9"/>
+          <path d="M3.5 12h17"/>
+        </svg>
+      </span>
+      <span class="main-site-text">
+        <span class="main-site-label">Main Website</span>
+        <span class="main-site-domain">bhvsy.github.io</span>
+      </span>
+      <svg class="main-site-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17L17 7"/>
+        <path d="M8 7h9v9"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Subtle Architectural Bottom Frame -->
+  <footer class="bottom-frame">
+    <div class="frame-left">
+      <span>LIVE AT BHVSY.GITHUB.IO/PAGES</span>
+    </div>
+    <div class="frame-right">
+      <span class="status-readout" id="status-readout">21 REPOSITORIES • ARCHITECTURAL MAP</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between Noir and Light theme">
+        <span class="theme-opt" data-mode="noir">NOIR</span>
+        <span class="theme-opt" data-mode="light">LIGHT</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. BESPOKE ULTRA-PREMIUM MONOCHROME SVG LOGO REGISTRY (1.5px GEOMETRIC)
+     * ============================================================================
+     */
+    const ICONS = {
+      // 6 Category Icons
+      cat_os: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M20 9h2M20 15h2M2 9h2M2 15h2"/></svg>`,
+      cat_tools: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>`,
+      cat_sec: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L4 6v5.8c0 5.1 3.4 9.5 8 10.7 4.6-1.2 8-5.6 8-10.7V6l-8-3.5z"/></svg>`,
+      cat_fin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>`,
+      cat_ai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>`,
+      cat_games: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 12 12 21 3 12 12 3"/><circle cx="12" cy="12" r="2.2"/></svg>`,
+
+      // 21 Bespoke Repository Logos
+      BhvsyOS: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>`,
+      Bhvsy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 8h3.2a2.2 2.2 0 0 1 0 4.4H9.5V8zm0 4.4h3.6a2.3 2.3 0 0 1 0 4.6H9.5v-4.6z"/></svg>`,
+      'bhvsy.github.io': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 12h17"/></svg>`,
+      'system-updates': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 0-14.5-4.7"/><path d="M5.5 3.5v3.8h3.8"/><path d="M4 12a8 8 0 0 0 14.5 4.7"/><path d="M18.5 20.5v-3.8h-3.8"/></svg>`,
+      '24Tools': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>`,
+      Base64: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L3 12l5 6"/><path d="M16 6l5 6-5 6"/><path d="M13.5 5l-3 14"/></svg>`,
+      LookUP: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M11 8.5v5M8.5 11h5"/></svg>`,
+      BorrowBox: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>`,
+      RakshaNet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L4.5 6.2v5.6c0 4.8 3.2 8.9 7.5 10.2 4.3-1.3 7.5-5.4 7.5-10.2V6.2L12 2.5z"/><path d="M12 7l-3.8 1.9v3c0 2.4 1.6 4.6 3.8 5.3 2.2-.7 3.8-2.9 3.8-5.3v-3L12 7z"/></svg>`,
+      Hack: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7.5 10l2.8 2.5-2.8 2.5"/><path d="M12.5 15h4"/></svg>`,
+      NewsGuard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4.5 6.2v5.4c0 4.6 3.2 8.7 7.5 9.9 4.3-1.2 7.5-5.3 7.5-9.9V6.2L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`,
+      RiskMatrix: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="16.2" cy="7.8" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+      'the-vault': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 6.5V9M12 15v2.5M6.5 12H9M15 12h2.5"/></svg>`,
+      'trading-terminal': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14M17 5v14"/><rect x="5" y="8.5" width="4" height="6" rx="1"/><rect x="15" y="10" width="4" height="5.5" rx="1"/><path d="M12 7v10"/><rect x="10.5" y="11" width="3" height="3.5" rx="0.8"/></svg>`,
+      CryptoCenter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 20 7.2 20 16.8 12 21.5 4 16.8 4 7.2 12 2.5"/><polygon points="12 7.2 16 9.6 16 14.4 12 16.8 8 14.4 8 9.6 12 7.2"/></svg>`,
+      'ai-nexus': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L13.9 9.1 19.5 11 13.9 12.9 12 18.5 10.1 12.9 4.5 11 10.1 9.1 12 3.5z"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>`,
+      Future: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/><path d="M4 7.5h4.5M4 16.5h4.5"/></svg>`,
+      'the-entity': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16c-2.2 0-4-1.8-4-4s1.8-4 4-4c2.8 0 4.5 8 9 8 2.2 0 4-1.8 4-4s-1.8-4-4-4c-2.8 0-4.5 8-9 8z"/></svg>`,
+      Games: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3.5 20.5 12 12 20.5 3.5 12 12 3.5"/><path d="M12 9v6M9 12h6"/></svg>`,
+      'my-setup': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="11.5" rx="2"/><path d="M8.5 19.5h7M12 16v3.5"/></svg>`,
+      TheUltimateGuide: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17.5H6.5A2.5 2.5 0 0 0 4 23V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17.5h5.5A2.5 2.5 0 0 1 20 23V5.5z"/></svg>`,
+      eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5z"/><circle cx="12" cy="12" r="2.6"/></svg>`
+    };
+
+    /**
+     * ============================================================================
+     * 2. SITE_REGISTRY — SINGLE SOURCE OF TRUTH (ALL 21 REPOSITORIES)
+     * Update any URL, description, or add a new repo here in one line.
+     * ============================================================================
+     */
+    const SITE_REGISTRY = [
+      {
+        id: 'os-core',
+        index: '01',
+        title: 'OS & CORE',
+        iconKey: 'cat_os',
+        nodes: [
+          { name: 'BhvsyOS', url: 'https://bhvsy.github.io/BhvsyOS', desc: 'Modular browser-based operating system environment', embeddable: true },
+          { name: 'Bhvsy', url: 'https://github.com/bhvsy/Bhvsy', desc: 'Core GitHub identity & architectural profile README', embeddable: false },
+          { name: 'bhvsy.github.io', url: 'https://bhvsy.github.io/', desc: 'Primary personal web presence & portfolio apex', embeddable: true },
+          { name: 'system-updates', url: 'https://bhvsy.github.io/system-updates', desc: 'Structured release logs & system changelogs', embeddable: true }
+        ]
+      },
+      {
+        id: 'tools',
+        index: '02',
+        title: 'TOOLS',
+        iconKey: 'cat_tools',
+        nodes: [
+          { name: '24Tools', url: 'https://bhvsy.github.io/24Tools', desc: '24+ free cloud, PDF, image & domain utilities', embeddable: true },
+          { name: 'Base64', url: 'https://bhvsy.github.io/Base64', desc: 'Precision Base64 encoder & decoder toolkit', embeddable: true },
+          { name: 'LookUP', url: 'https://bhvsy.github.io/LookUP', desc: 'Instant data search & IP lookup utility', embeddable: true },
+          { name: 'BorrowBox', url: 'https://bhvsy.github.io/BorrowBox', desc: 'Minimalist library & resource lending manager', embeddable: true }
+        ]
+      },
+      {
+        id: 'security',
+        index: '03',
+        title: 'SECURITY',
+        iconKey: 'cat_sec',
+        nodes: [
+          { name: 'RakshaNet', url: 'https://bhvsy.github.io/RakshaNet', desc: 'Two-layer AI cyber fraud & defense platform', embeddable: true },
+          { name: 'Hack', url: 'https://bhvsy.github.io/Hack', desc: 'Cybersecurity utilities & penetration toolkit', embeddable: true },
+          { name: 'NewsGuard', url: 'https://bhvsy.github.io/NewsGuard-', desc: 'Verified news & misinformation threat monitor', embeddable: true },
+          { name: 'RiskMatrix', url: 'https://bhvsy.github.io/RiskMatrix', desc: 'Structured quadrant threat & risk analysis matrix', embeddable: true },
+          { name: 'the-vault', url: 'https://bhvsy.github.io/the-vault', desc: 'Encrypted storage & secure vault interface', embeddable: true }
+        ]
+      },
+      {
+        id: 'finance',
+        index: '04',
+        title: 'FINANCE',
+        iconKey: 'cat_fin',
+        nodes: [
+          { name: 'trading-terminal', url: 'https://bhvsy.github.io/trading-terminal', desc: 'Precision market analytics & trading terminal UI', embeddable: true },
+          { name: 'CryptoCenter', url: 'https://bhvsy.github.io/CryptoCenter', desc: 'Real-time cryptocurrency hub & asset tracker', embeddable: true }
+        ]
+      },
+      {
+        id: 'ai-tech',
+        index: '05',
+        title: 'AI & TECH',
+        iconKey: 'cat_ai',
+        nodes: [
+          { name: 'ai-nexus', url: 'https://bhvsy.github.io/ai-nexus', desc: 'Unified AI hub & intelligent model interface', embeddable: true },
+          { name: 'Future', url: 'https://bhvsy.github.io/Future', desc: 'Forward-looking concepts & experimental prototypes', embeddable: true },
+          { name: 'the-entity', url: 'https://bhvsy.github.io/the-entity', desc: 'Experimental entity framework & core architecture', embeddable: true }
+        ]
+      },
+      {
+        id: 'games-more',
+        index: '06',
+        title: 'GAMES & MORE',
+        iconKey: 'cat_games',
+        nodes: [
+          { name: 'Games', url: 'https://bhvsy.github.io/Games', desc: 'BHVSY Arcade — curated browser game collection', embeddable: true },
+          { name: 'my-setup', url: 'https://bhvsy.github.io/my-setup', desc: 'Workstation hardware, dotfiles & desk showcase', embeddable: true },
+          { name: 'TheUltimateGuide', url: 'https://bhvsy.github.io/TheUltimateGuide', desc: 'Comprehensive knowledge base & master documentation', embeddable: true }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. DOM REFERENCES & APPLICATION STATE
+     * ============================================================================
+     */
+    const treeStage = document.getElementById('tree-stage');
+    const branchesGrid = document.getElementById('branches-grid');
+    const rootNexus = document.getElementById('root-nexus');
+    const wiresLayer = document.getElementById('svg-wires-layer');
+    const signalLayer = document.getElementById('svg-signal-layer');
+    const statusReadout = document.getElementById('status-readout');
+    const themeToggle = document.getElementById('theme-toggle');
+    const metaThemeColor = document.getElementById('meta-theme-color');
+    const mainSiteBtn = document.getElementById('main-site-btn');
+    // Desktop Preview Popover
+    const popover = document.getElementById('preview-popover');
+    const previewLink = document.getElementById('preview-link');
+    const previewFramesHost = document.getElementById('preview-frames-host');
+    const previewSkeleton = document.getElementById('preview-skeleton');
+    const previewFallback = document.getElementById('preview-fallback');
+    const previewFallbackImg = document.getElementById('preview-fallback-img');
+    const fallbackEmblem = document.getElementById('fallback-emblem');
+    const fallbackTitle = document.getElementById('fallback-title');
+    const fallbackDesc = document.getElementById('fallback-desc');
+    const previewChromeIcon = document.getElementById('preview-chrome-icon');
+    const previewChromeUrl = document.getElementById('preview-chrome-url');
+    const previewCaption = document.getElementById('preview-caption');
+
+    // Mobile Preview Sheet
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const mobileSheet = document.getElementById('mobile-sheet');
+    const sheetClose = document.getElementById('sheet-close');
+    const sheetIcon = document.getElementById('sheet-icon');
+    const sheetTitle = document.getElementById('sheet-title');
+    const sheetDesc = document.getElementById('sheet-desc');
+    const sheetOpenBtn = document.getElementById('sheet-open-btn');
+    const sheetViewport = document.getElementById('sheet-viewport');
+    const sheetFrameHost = document.getElementById('sheet-frame-host');
+    const sheetSkeleton = document.getElementById('sheet-skeleton');
+    const sheetFallback = document.getElementById('sheet-fallback');
+    const sheetFallbackImg = document.getElementById('sheet-fallback-img');
+    const sheetFallbackEmblem = document.getElementById('sheet-fallback-emblem');
+    const sheetFallbackTitle = document.getElementById('sheet-fallback-title');
+    const sheetFallbackDesc = document.getElementById('sheet-fallback-desc');
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const DEFAULT_STATUS = '21 REPOSITORIES • ARCHITECTURAL MAP';
+    const LRU_MAX_FRAMES = 6;
+
+    let hasPlayedEntrance = false;
+    let drawScheduled = false;
+    let hoverIntentTimer = null;
+    let hidePopoverTimer = null;
+    let activePreviewUrl = null;
+    let activeSignalAnims = [];
+
+    const wireRegistry = {
+      branches: new Map(),
+      nodes: new Map()
+    };
+
+    // LRU Cache of live iframe slots: Map<url, { slot, iframe, loaded, failed }>
+    const iframeCache = new Map();
+
+    /**
+     * ============================================================================
+     * 4. THEME ENGINE (NOIR / LIGHT PERSISTENT MONOCHROME)
+     * ============================================================================
+     */
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      metaThemeColor.setAttribute('content', mode === 'light' ? '#f4f4f6' : '#050506');
+      try {
+        localStorage.setItem('bp-sitemap-theme', mode);
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      let saved = 'noir';
+      try {
+        saved = localStorage.getItem('bp-sitemap-theme') || 'noir';
+      } catch (_) {}
+      applyTheme(saved === 'light' ? 'light' : 'noir');
+
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'noir' ? 'light' : 'noir');
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 5. RENDER TREE DOM & LIQUID GLASS CURSOR SHEEN
+     * ============================================================================
+     */
+    function bindGlassSheen(el) {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    }
+
+    function formatDomainPath(url) {
+      return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    }
+
+    function renderTreeDOM() {
+      const fragment = document.createDocumentFragment();
+      let staggerIdx = 0;
+
+      SITE_REGISTRY.forEach((branch) => {
+        const col = document.createElement('div');
+        col.className = 'branch-col';
+        col.dataset.branchId = branch.id;
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.dataset.branchId = branch.id;
+        header.innerHTML = `
+          <span class="cat-pin cat-top-pin" data-pin="top"></span>
+          <div class="cat-meta-row">
+            <span class="cat-index">${branch.index}</span>
+            <span class="cat-icon">${ICONS[branch.iconKey]}</span>
+            <h2 class="cat-title">${branch.title}</h2>
+          </div>
+          <span class="cat-pin cat-bottom-pin" data-pin="bottom"></span>
+        `;
+
+        header.addEventListener('mouseenter', () => {
+          cancelPreviewTimers();
+          hidePopoverImmediate();
+          focusBranch(branch.id);
+        });
+        header.addEventListener('mouseleave', () => clearFocus());
+
+        const list = document.createElement('div');
+        list.className = 'nodes-list';
+
+        branch.nodes.forEach((node, idx) => {
+          const nodeKey = `${branch.id}:${idx}`;
+          const row = document.createElement('div');
+          row.className = 'node-row';
+
+          const link = document.createElement('a');
+          link.className = 'node-pill';
+          link.href = node.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.dataset.branchId = branch.id;
+          link.dataset.nodeKey = nodeKey;
+          link.style.transitionDelay = `${0.34 + staggerIdx * 0.022}s`;
+
+          const logoSvg = ICONS[node.name] || ICONS.cat_tools;
+          link.innerHTML = `
+            <span class="node-left">
+              <span class="node-logo-wrap" aria-hidden="true">${logoSvg}</span>
+              <span class="node-name">${node.name}</span>
+            </span>
+            <span class="node-arrow" aria-hidden="true">↗</span>
+          `;
+
+          bindGlassSheen(link);
+
+          // Desktop Hover & Keyboard Focus
+          link.addEventListener('mouseenter', () => {
+            focusNode(branch.id, nodeKey, node);
+            if (window.innerWidth >= 720) {
+              schedulePreviewOpen(link, node);
+            }
+          });
+
+          link.addEventListener('mouseleave', () => {
+            clearFocus();
+            schedulePreviewClose();
+          });
+
+          link.addEventListener('focus', () => {
+            focusNode(branch.id, nodeKey, node);
+          });
+
+          link.addEventListener('blur', () => {
+            clearFocus();
+            schedulePreviewClose();
+          });
+
+          // Mobile discreet preview trigger button
+          const eyeBtn = document.createElement('button');
+          eyeBtn.type = 'button';
+          eyeBtn.className = 'mobile-preview-btn';
+          eyeBtn.setAttribute('aria-label', `Preview ${node.name}`);
+          eyeBtn.innerHTML = ICONS.eye;
+          eyeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openMobileSheet(node);
+          });
+
+          row.appendChild(link);
+          row.appendChild(eyeBtn);
+          list.appendChild(row);
+          staggerIdx++;
+        });
+
+        col.appendChild(header);
+        col.appendChild(list);
+        fragment.appendChild(col);
+      });
+
+      branchesGrid.appendChild(fragment);
+
+      // Staggered entrance reveal
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.node-pill').forEach((pill) => {
+          pill.classList.add('is-revealed');
+          setTimeout(() => {
+            pill.style.transitionDelay = '0s';
+          }, 1100);
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 6. DYNAMIC SVG BEZIER TREE ENGINE (ResizeObserver + rAF Throttled)
+     * ============================================================================
+     */
+    function createSvgPath(d, className) {
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('class', className);
+      return path;
+    }
+
+    function drawTreeWires() {
+      drawScheduled = false;
+      try {
+        const stageRect = treeStage.getBoundingClientRect();
+        const rootRect = rootNexus.getBoundingClientRect();
+        const isMobile = window.innerWidth < 720;
+
+        const rootX = rootRect.left - stageRect.left + rootRect.width / 2;
+        const rootY = rootRect.top - stageRect.top + rootRect.height;
+
+        wiresLayer.innerHTML = '';
+        wireRegistry.branches.clear();
+        wireRegistry.nodes.clear();
+
+        const branchCols = branchesGrid.querySelectorAll('.branch-col');
+
+        branchCols.forEach((col, bIdx) => {
+          const branchId = col.dataset.branchId;
+          const topPin = col.querySelector('[data-pin="top"]');
+          const bottomPin = col.querySelector('[data-pin="bottom"]');
+          const pills = col.querySelectorAll('.node-pill');
+
+          const topRect = topPin.getBoundingClientRect();
+          const botRect = bottomPin.getBoundingClientRect();
+
+          const topX = topRect.left - stageRect.left + topRect.width / 2;
+          const topY = topRect.top - stageRect.top + topRect.height / 2;
+
+          const botX = botRect.left - stageRect.left + botRect.width / 2;
+          const botY = botRect.top - stageRect.top + botRect.height / 2;
+
+          // Primary Curve: Root Emblem -> Category Top Pin
+          let primaryD = '';
+          if (isMobile) {
+            const r = 12;
+            const elbowY = Math.max(rootY + r, topY);
+            primaryD = `M ${rootX} ${rootY} L ${rootX} ${elbowY - r} Q ${rootX} ${elbowY} ${rootX + r} ${elbowY} L ${topX} ${elbowY}`;
+          } else {
+            const dy = topY - rootY;
+            const cp1Y = rootY + dy * 0.54;
+            const cp2Y = rootY + dy * 0.24;
+            primaryD = `M ${rootX} ${rootY} C ${rootX} ${cp1Y}, ${topX} ${cp2Y}, ${topX} ${topY}`;
+          }
+
+          const primaryPath = createSvgPath(primaryD, 'svg-wire');
+          wiresLayer.appendChild(primaryPath);
+          wireRegistry.branches.set(branchId, primaryPath);
+
+          if (!hasPlayedEntrance) {
+            const len = primaryPath.getTotalLength();
+            primaryPath.style.strokeDasharray = `${len}`;
+            primaryPath.style.strokeDashoffset = `${len}`;
+            primaryPath.style.transition = `stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${0.18 + bIdx * 0.045}s, stroke 0.28s ease, stroke-opacity 0.28s ease, stroke-width 0.28s ease`;
+            requestAnimationFrame(() => {
+              primaryPath.style.strokeDashoffset = '0';
+            });
+          }
+
+          // Child Vertical Spine + Rounded Elbow -> Each Pill Node
+          pills.forEach((pill) => {
+            const nodeKey = pill.dataset.nodeKey;
+            const pillRect = pill.getBoundingClientRect();
+            const nodeX = pillRect.left - stageRect.left;
+            const nodeY = pillRect.top - stageRect.top + pillRect.height / 2;
+
+            const r = Math.min(11, Math.max(5, (nodeX - botX) * 0.55));
+            const childD = `M ${botX} ${botY} L ${botX} ${nodeY - r} Q ${botX} ${nodeY} ${botX + r} ${nodeY} L ${nodeX} ${nodeY}`;
+
+            const childPath = createSvgPath(childD, 'svg-wire');
+            wiresLayer.appendChild(childPath);
+            wireRegistry.nodes.set(nodeKey, childPath);
+
+            if (!hasPlayedEntrance) {
+              const cLen = childPath.getTotalLength();
+              childPath.style.strokeDasharray = `${cLen}`;
+              childPath.style.strokeDashoffset = `${cLen}`;
+              childPath.style.transition = `stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${0.34 + bIdx * 0.045}s, stroke 0.28s ease, stroke-opacity 0.28s ease, stroke-width 0.28s ease`;
+              requestAnimationFrame(() => {
+                childPath.style.strokeDashoffset = '0';
+              });
+            }
+          });
+        });
+
+        hasPlayedEntrance = true;
+      } catch (err) {
+        console.error('SVG tree geometry error:', err);
+      }
+    }
+
+    function scheduleDraw() {
+      if (drawScheduled) return;
+      drawScheduled = true;
+      requestAnimationFrame(drawTreeWires);
+    }
+
+    /**
+     * ============================================================================
+     * 7. HOVER PATH ILLUMINATION & LUMINOUS SIGNAL FLOW
+     * ============================================================================
+     */
+    function clearSignals() {
+      activeSignalAnims.forEach((a) => a.cancel());
+      activeSignalAnims = [];
+      signalLayer.innerHTML = '';
+    }
+
+    function animateSignalOnWire(wireEl, delay = 0) {
+      if (!wireEl) return;
+      const d = wireEl.getAttribute('d');
+      const sig = createSvgPath(d, 'svg-signal');
+      signalLayer.appendChild(sig);
+      const len = sig.getTotalLength();
+      const seg = Math.min(48, len * 0.28);
+      sig.style.strokeDasharray = `${seg} ${len}`;
+      sig.style.strokeDashoffset = `${seg}`;
+
+      const anim = sig.animate(
+        [
+          { strokeDashoffset: seg, opacity: 0 },
+          { opacity: 0.95, offset: 0.15 },
+          { opacity: 0.9, offset: 0.85 },
+          { strokeDashoffset: -len, opacity: 0 }
+        ],
+        {
+          duration: 1200,
+          delay,
+          iterations: Infinity,
+          easing: 'cubic-bezier(0.35, 0, 0.25, 1)'
+        }
+      );
+      activeSignalAnims.push(anim);
+    }
+
+    function focusNode(branchId, nodeKey, nodeData) {
+      treeStage.classList.add('has-focus');
+
+      document.querySelectorAll('.branch-col').forEach((col) => {
+        const isTarget = col.dataset.branchId === branchId;
+        col.classList.toggle('is-focused', isTarget);
+        col.classList.toggle('has-active-node', isTarget);
+      });
+
+      document.querySelectorAll('.node-pill').forEach((pill) => {
+        pill.classList.toggle('is-highlighted', pill.dataset.nodeKey === nodeKey);
+      });
+
+      wiresLayer.querySelectorAll('.svg-wire').forEach((w) => {
+        w.classList.remove('is-active');
+        w.classList.add('is-dimmed');
+      });
+
+      const branchWire = wireRegistry.branches.get(branchId);
+      const nodeWire = wireRegistry.nodes.get(nodeKey);
+
+      if (branchWire) {
+        branchWire.classList.remove('is-dimmed');
+        branchWire.classList.add('is-active');
+        wiresLayer.appendChild(branchWire);
+      }
+      if (nodeWire) {
+        nodeWire.classList.remove('is-dimmed');
+        nodeWire.classList.add('is-active');
+        wiresLayer.appendChild(nodeWire);
+      }
+
+      clearSignals();
+      animateSignalOnWire(branchWire, 0);
+      animateSignalOnWire(nodeWire, 260);
+
+      statusReadout.textContent = formatDomainPath(nodeData.url).toUpperCase();
+      statusReadout.classList.add('is-active');
+    }
+
+    function focusBranch(branchId) {
+      treeStage.classList.add('has-focus');
+
+      document.querySelectorAll('.branch-col').forEach((col) => {
+        const isTarget = col.dataset.branchId === branchId;
+        col.classList.toggle('is-focused', isTarget);
+        col.classList.remove('has-active-node');
+      });
+
+      document.querySelectorAll('.node-pill').forEach((pill) => {
+        pill.classList.toggle('is-highlighted', pill.dataset.branchId === branchId);
+      });
+
+      wiresLayer.querySelectorAll('.svg-wire').forEach((w) => {
+        w.classList.remove('is-active');
+        w.classList.add('is-dimmed');
+      });
+
+      const branchWire = wireRegistry.branches.get(branchId);
+      if (branchWire) {
+        branchWire.classList.remove('is-dimmed');
+        branchWire.classList.add('is-active');
+        wiresLayer.appendChild(branchWire);
+      }
+
+      wireRegistry.nodes.forEach((wire, key) => {
+        if (key.startsWith(`${branchId}:`)) {
+          wire.classList.remove('is-dimmed');
+          wire.classList.add('is-active');
+          wiresLayer.appendChild(wire);
+        }
+      });
+
+      clearSignals();
+      animateSignalOnWire(branchWire, 0);
+
+      const branchObj = SITE_REGISTRY.find((b) => b.id === branchId);
+      if (branchObj) {
+        statusReadout.textContent = `${branchObj.index} ${branchObj.title} — ${branchObj.nodes.length} SITES`;
+        statusReadout.classList.add('is-active');
+      }
+    }
+
+    function clearFocus() {
+      treeStage.classList.remove('has-focus');
+      document.querySelectorAll('.branch-col').forEach((col) => {
+        col.classList.remove('is-focused', 'has-active-node');
+      });
+      document.querySelectorAll('.node-pill').forEach((pill) => {
+        pill.classList.remove('is-highlighted');
+      });
+      wiresLayer.querySelectorAll('.svg-wire').forEach((w) => {
+        w.classList.remove('is-active', 'is-dimmed');
+      });
+      clearSignals();
+      statusReadout.textContent = DEFAULT_STATUS;
+      statusReadout.classList.remove('is-active');
+    }
+
+    /**
+     * ============================================================================
+     * 8. REAL LIVE WEBSITE PREVIEW ENGINE (HOVER INTENT + LRU CACHE + FALLBACK)
+     * ============================================================================
+     */
+    function cancelPreviewTimers() {
+      clearTimeout(hoverIntentTimer);
+      clearTimeout(hidePopoverTimer);
+    }
+
+    function hidePopoverImmediate() {
+      popover.classList.remove('is-open');
+      popover.setAttribute('aria-hidden', 'true');
+      activePreviewUrl = null;
+    }
+
+    function schedulePreviewClose() {
+      clearTimeout(hoverIntentTimer);
+      clearTimeout(hidePopoverTimer);
+      hidePopoverTimer = setTimeout(() => {
+        hidePopoverImmediate();
+      }, 170);
+    }
+
+    function positionPopover(anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
+      const popW = 384;
+      const popH = 310;
+      const gap = 14;
+      const pad = 16;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = rect.right + gap;
+      let top = rect.top + rect.height / 2 - popH / 2;
+
+      // Prefer right side; if clipping right edge, flip to left side
+      if (left + popW > vw - pad) {
+        left = rect.left - popW - gap;
+      }
+
+      // If still out of bounds horizontally, center above or below
+      if (left < pad) {
+        left = Math.max(pad, Math.min(vw - popW - pad, rect.left + rect.width / 2 - popW / 2));
+        top = rect.top - popH - gap;
+        if (top < pad) {
+          top = rect.bottom + gap;
+        }
+      }
+
+      // Clamp vertically within viewport
+      top = Math.max(pad, Math.min(vh - popH - pad, top));
+
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    function showFallbackForNode(node, useMicrolink = true) {
+      fallbackEmblem.innerHTML = ICONS[node.name] || ICONS.cat_tools;
+      fallbackTitle.textContent = node.name;
+      fallbackDesc.textContent = node.desc;
+      previewFallbackImg.classList.remove('is-loaded');
+      previewFallbackImg.removeAttribute('src');
+      previewFallback.classList.add('is-visible');
+      previewSkeleton.classList.add('is-hidden');
+
+      if (useMicrolink) {
+        const shotUrl = `https://api.microlink.io/?url=${encodeURIComponent(node.url)}&screenshot=true&meta=false&embed=screenshot.url`;
+        previewFallbackImg.onload = () => {
+          if (activePreviewUrl === node.url) {
+            previewFallbackImg.classList.add('is-loaded');
+          }
+        };
+        previewFallbackImg.onerror = () => {
+          previewFallbackImg.classList.remove('is-loaded');
+        };
+        previewFallbackImg.src = shotUrl;
+      }
+    }
+
+    function mountOrRetrieveIframe(node) {
+      // Hide all cached slots
+      iframeCache.forEach((entry) => entry.slot.classList.remove('is-visible'));
+      previewFallback.classList.remove('is-visible');
+
+      if (!node.embeddable) {
+        showFallbackForNode(node, true);
+        return;
+      }
+
+      // Hit LRU Cache
+      if (iframeCache.has(node.url)) {
+        const entry = iframeCache.get(node.url);
+        // Refresh LRU order
+        iframeCache.delete(node.url);
+        iframeCache.set(node.url, entry);
+
+        if (entry.failed) {
+          showFallbackForNode(node, true);
+        } else {
+          entry.slot.classList.add('is-visible');
+          previewSkeleton.classList.toggle('is-hidden', entry.loaded);
+        }
+        return;
+      }
+
+      // Evict oldest frame if cache exceeds LRU_MAX_FRAMES
+      if (iframeCache.size >= LRU_MAX_FRAMES) {
+        const oldestKey = iframeCache.keys().next().value;
+        const oldest = iframeCache.get(oldestKey);
+        oldest.slot.remove();
+        iframeCache.delete(oldestKey);
+      }
+
+      // Create new scaled 1280x800 live iframe
+      const slot = document.createElement('div');
+      slot.className = 'preview-iframe-slot is-visible';
+
+      const iframe = document.createElement('iframe');
+      iframe.src = node.url;
+      iframe.title = `${node.name} live preview`;
+      iframe.loading = 'lazy';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      iframe.style.transform = `scale(${384 / 1280})`;
+
+      const entry = { slot, iframe, loaded: false, failed: false };
+      iframeCache.set(node.url, entry);
+      slot.appendChild(iframe);
+      previewFramesHost.appendChild(slot);
+
+      previewSkeleton.classList.remove('is-hidden');
+
+      // Fallback safety timeout if a site takes too long
+      const loadTimeout = setTimeout(() => {
+        if (!entry.loaded) {
+          entry.failed = true;
+          slot.classList.remove('is-visible');
+          if (activePreviewUrl === node.url) {
+            showFallbackForNode(node, true);
+          }
+        }
+      }, 6500);
+
+      iframe.addEventListener('load', () => {
+        clearTimeout(loadTimeout);
+        entry.loaded = true;
+        if (activePreviewUrl === node.url && !entry.failed) {
+          previewSkeleton.classList.add('is-hidden');
+        }
+      });
+
+      iframe.addEventListener('error', () => {
+        clearTimeout(loadTimeout);
+        entry.failed = true;
+        slot.classList.remove('is-visible');
+        if (activePreviewUrl === node.url) {
+          showFallbackForNode(node, true);
+        }
+      });
+    }
+
+    function openPreviewPopover(anchorEl, node) {
+      activePreviewUrl = node.url;
+      previewLink.href = node.url;
+      previewChromeIcon.innerHTML = ICONS[node.name] || ICONS.cat_tools;
+      previewChromeUrl.textContent = formatDomainPath(node.url);
+      previewCaption.textContent = node.desc;
+
+      positionPopover(anchorEl);
+      mountOrRetrieveIframe(node);
+
+      popover.classList.add('is-open');
+      popover.setAttribute('aria-hidden', 'false');
+    }
+
+    function schedulePreviewOpen(anchorEl, node) {
+      clearTimeout(hidePopoverTimer);
+      clearTimeout(hoverIntentTimer);
+      hoverIntentTimer = setTimeout(() => {
+        openPreviewPopover(anchorEl, node);
+      }, 140);
+    }
+
+    // Keep popover alive when pointer moves smoothly onto the preview card
+    popover.addEventListener('mouseenter', () => {
+      clearTimeout(hidePopoverTimer);
+    });
+    popover.addEventListener('mouseleave', () => {
+      schedulePreviewClose();
+    });
+    bindGlassSheen(popover);
+
+    /**
+     * ============================================================================
+     * 9. MOBILE SLIDE-UP LIQUID GLASS PREVIEW SHEET
+     * ============================================================================
+     */
+    function openMobileSheet(node) {
+      sheetIcon.innerHTML = ICONS[node.name] || ICONS.cat_tools;
+      sheetTitle.textContent = node.name;
+      sheetDesc.textContent = node.desc;
+      sheetOpenBtn.href = node.url;
+
+      sheetFrameHost.innerHTML = '';
+      sheetFallback.classList.remove('is-visible');
+      sheetFallbackImg.classList.remove('is-loaded');
+      sheetFallbackImg.removeAttribute('src');
+
+      sheetBackdrop.classList.add('is-open');
+      mobileSheet.classList.add('is-open');
+      mobileSheet.setAttribute('aria-hidden', 'false');
+
+      if (!node.embeddable) {
+        sheetFallbackEmblem.innerHTML = ICONS[node.name] || ICONS.cat_tools;
+        sheetFallbackTitle.textContent = node.name;
+        sheetFallbackDesc.textContent = node.desc;
+        sheetFallback.classList.add('is-visible');
+        sheetSkeleton.classList.add('is-hidden');
+        sheetFallbackImg.onload = () => sheetFallbackImg.classList.add('is-loaded');
+        sheetFallbackImg.src = `https://api.microlink.io/?url=${encodeURIComponent(node.url)}&screenshot=true&meta=false&embed=screenshot.url`;
+        return;
+      }
+
+      sheetSkeleton.classList.remove('is-hidden');
+      const vw = sheetViewport.getBoundingClientRect().width || (window.innerWidth - 24);
+      const iframe = document.createElement('iframe');
+      iframe.src = node.url;
+      iframe.title = `${node.name} mobile preview`;
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      iframe.style.transform = `scale(${vw / 1280})`;
+      iframe.addEventListener('load', () => {
+        sheetSkeleton.classList.add('is-hidden');
+      });
+      sheetFrameHost.appendChild(iframe);
+    }
+
+    function closeMobileSheet() {
+      sheetBackdrop.classList.remove('is-open');
+      mobileSheet.classList.remove('is-open');
+      mobileSheet.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        sheetFrameHost.innerHTML = '';
+      }, 320);
+    }
+
+    sheetBackdrop.addEventListener('click', closeMobileSheet);
+    sheetClose.addEventListener('click', closeMobileSheet);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileSheet();
+        hidePopoverImmediate();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 10. INITIALIZATION
+     * ============================================================================
+     */
+    function init() {
+      initTheme();
+      renderTreeDOM();
+      scheduleDraw();
+
+      // Wire up Main Website Liquid Glass button sheen & live hover preview
+      if (mainSiteBtn) {
+        const mainSiteData = {
+          name: 'bhvsy.github.io',
+          url: 'https://bhvsy.github.io/',
+          desc: 'Primary personal web presence & portfolio apex — Bhavishya Parjapati',
+          embeddable: true
+        };
+        bindGlassSheen(mainSiteBtn);
+        mainSiteBtn.addEventListener('mouseenter', () => {
+          statusReadout.textContent = 'BHVSY.GITHUB.IO — MAIN WEBSITE';
+          statusReadout.classList.add('is-active');
+          if (window.innerWidth >= 720) {
+            schedulePreviewOpen(mainSiteBtn, mainSiteData);
+          }
+        });
+        mainSiteBtn.addEventListener('mouseleave', () => {
+          statusReadout.textContent = DEFAULT_STATUS;
+          statusReadout.classList.remove('is-active');
+          schedulePreviewClose();
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleDraw);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(scheduleDraw);
+        ro.observe(treeStage);
+      }
+      window.addEventListener('resize', () => {
+        scheduleDraw();
+        hidePopoverImmediate();
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
